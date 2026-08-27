@@ -6,45 +6,42 @@
     <title>Classe Usuário </title>
 </head>
 <body>
-
     <h1>aperte F12</h1>
-
     <script>
         class Usuario {
-           
             #email;
             #senha;
             constructor(email, senha) {
-                this.email = email; 
-                this.senha = senha;
+             this.email = email; 
+         this.senha = senha;
             }
             get email() {
-                return this.#email;
+        return this.#email;
             }
             set email(valor) {
-                if (!valor || typeof valor !== 'string' || !valor.includes('@')) {
+              if (!valor || typeof valor !== 'string' || !valor.includes('@')) {
                     console.log("Erro: E-mail inválido.");
-                    return;
-                }
+                    return; }
                 this.#email = valor.trim();
             }
             set senha(valor) {
                 if (!valor || typeof valor !== 'string' || valor.length < 6) {
                     console.log("Erro: A senha deve ter no mínimo 6 caracteres.");
-                    return;
-                }
+                    return; }
                 this.#senha = valor;
             }
             autenticar(emailTentativa, senhaTentativa) {
-                return this.#email === emailTentativa && this.#senha === senhaTentativa;
-            }
+                return this.#email === emailTentativa && this.#senha === senhaTentativa;}
         }
         const usuario1 = new Usuario("cliente@email.com", "senha123");
         console.log(usuario1.email);   
         console.log("Autenticação com dados incorretos:");
-        console.log(usuario1.autenticar("cliente@email.com", "errada")); 
+        const resultado1 = usuario1.autenticar("cliente@email.com", "errada");
+        console.log(resultado1 ? "Verdadeiro" : "Falso"); 
+
         console.log("Autenticação com dados corretos:");
-        console.log(usuario1.autenticar("cliente@email.com", "senha123")); 
+        const resultado2 = usuario1.autenticar("cliente@email.com", "senha123");
+        console.log(resultado2 ? "Verdadeiro" : "Falso"); 
     </script>
 
 </body>
