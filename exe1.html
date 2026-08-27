@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema bancário
+  </title>
+  <p>aperte F12</p>
+  <script>
+    class ContaBancaria {
+      #saldo;
+      constructor(saldoInicial = 0) {
+        if (typeof saldoInicial !== "number" || saldoInicial < 0) {
+          throw new Error("O saldo inicial deve ser um número positivo.");
+        }
+        this.#saldo = saldoInicial;
+      }
+      depositar(valor) {
+        if (typeof valor !== "number" || valor <= 0) {
+          console.log("Depósito inválido: o valor deve ser maior que zero.");
+          return false;
+        }
+        this.#saldo += valor;
+        console.log(`Depósito de R$ ${valor.toFixed(2)} realizado.`);
+        return true;
+      }
+      sacar(valor) {
+        if (typeof valor !== "number" || valor <= 0) {
+          console.log("Saque inválido: o valor deve ser maior que zero.");
+          return false;
+        }
+
+        if (valor > this.#saldo) {
+          console.log(`Saldo insuficiente. Você tem: ${this.saldo}`);
+          return false;
+        }
+
+        this.#saldo -= valor;
+        console.log(`Saque de R$ ${valor.toFixed(2)} realizado.`);
+        return true;
+      }
+      get saldo() {
+        return this.#saldo.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL"
+        });
+      }
+    }
+    const minhaConta = new ContaBancaria(100);
+    console.log("Saldo inicial:", minhaConta.saldo); 
+    minhaConta.depositar(50);
+    console.log("Após depósito:", minhaConta.saldo);
+    minhaConta.sacar(30);
+    console.log("Após saque:", minhaConta.saldo); 
+    minhaConta.depositar(-10);
+    minhaConta.sacar(500);  
+                  </script>
+    </head>
+ <body>
+
+</body>
+</html>

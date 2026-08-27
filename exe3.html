@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classe Usuário </title>
+</head>
+<body>
+
+    <h1>aperte F12</h1>
+
+    <script>
+        class Usuario {
+           
+            #email;
+            #senha;
+            constructor(email, senha) {
+                this.email = email; 
+                this.senha = senha;
+            }
+            get email() {
+                return this.#email;
+            }
+            set email(valor) {
+                if (!valor || typeof valor !== 'string' || !valor.includes('@')) {
+                    console.log("Erro: E-mail inválido.");
+                    return;
+                }
+                this.#email = valor.trim();
+            }
+            set senha(valor) {
+                if (!valor || typeof valor !== 'string' || valor.length < 6) {
+                    console.log("Erro: A senha deve ter no mínimo 6 caracteres.");
+                    return;
+                }
+                this.#senha = valor;
+            }
+            autenticar(emailTentativa, senhaTentativa) {
+                return this.#email === emailTentativa && this.#senha === senhaTentativa;
+            }
+        }
+        const usuario1 = new Usuario("cliente@email.com", "senha123");
+        console.log(usuario1.email);   
+        console.log("Autenticação com dados incorretos:");
+        console.log(usuario1.autenticar("cliente@email.com", "errada")); 
+        console.log("Autenticação com dados corretos:");
+        console.log(usuario1.autenticar("cliente@email.com", "senha123")); 
+    </script>
+
+</body>
+</html>

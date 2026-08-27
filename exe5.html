@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema animais</title>
+</head>
+<body>
+
+    <h1>aperte F12</h1>
+    <script>
+        class Animal {
+            #nome;
+
+            constructor(nome) {
+                this.nome = nome;
+            }
+            get nome() {
+                return this.#nome;
+            }
+
+            set nome(valor) {
+                if (!valor || typeof valor !== 'string') {
+                           console.log("Erro: O nome do animal é inválido.");
+                        return;
+                }
+                        this.#nome = valor.trim();
+            }
+            emitirSom() {
+                console.log(`${this.#nome} faz um som genérico.`);
+            }
+        }
+        class Cachorro extends Animal {
+            constructor(nome) {
+                 super(nome);
+            }
+            emitirSom() {
+                 console.log(`${this.nome} diz: Au Au! 🐶`);
+            }
+        }
+class Gato extends Animal {
+            constructor(nome) {
+                  super(nome);
+            }
+            emitirSom() {
+     console.log(`${this.nome} diz: Miau! 🐱`);
+            }
+        }
+        class Passaro extends Animal {
+            constructor(nome) {
+                super(nome);
+            }
+
+            emitirSom() {
+                console.log(`${this.nome} diz: Piu Piu! 🐦`);
+            }
+        }
+        const meucachorro = new Cachorro("Rex");
+        meucachorro.emitirSom(); 
+
+        const meuGato = new Gato("Felix");
+        meuGato.emitirSom();    
+        const meuPassaro = new Passaro("Piu");
+        meuPassaro.emitirSom();  
+        const meusAnimais = [meucachorro, meuGato, meuPassaro];
+        console.log("--- Executando em lote ---");
+        meusAnimais.forEach(animal => animal.emitirSom());
+    </script>
+
+</body>
+</html>

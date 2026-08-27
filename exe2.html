@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>veículos</title>
+</head>
+<body>
+    <script>
+        class Veiculo {
+            #marca;
+            #modelo;
+            constructor(marca, modelo) {
+                this.marca = marca; 
+                this.modelo = modelo;
+            }
+            get marca() {
+                return this.#marca;
+            }
+            set marca(valor) {
+                if (!valor || typeof valor !== 'string') {
+                    console.log("Erro: A marca deve ser um texto válido.");
+                    return;
+                }
+                 this.#marca = valor.trim();
+            }
+            get modelo() {
+                return this.#modelo;
+            }
+
+            set modelo(valor) {
+                if (!valor || typeof valor !== 'string') {
+                    console.log("Erro: O modelo deve ser um texto válido.");
+                    return;
+                }
+                this.#modelo = valor.trim();
+            }
+            ligar() {
+                console.log(`O veículo ${this.#marca} ${this.#modelo} está ligado.`);
+            }
+        }
+         class Carro extends Veiculo {
+            constructor(marca, modelo) {
+                super(marca, modelo);
+            }
+
+            acelerar() {
+                console.log(`O carro ${this.modelo} está acelerando: Vrummm!`);
+            }
+        }
+                       class Moto extends Veiculo {
+            constructor(marca, modelo) {
+                super(marca, modelo); 
+            }
+
+            empinar() {
+                 console.log(`A moto ${this.modelo} está empinando: Randandandan!`);
+            }
+        }
+               const meuCarro = new Carro("Toyota", "Corolla");
+        meuCarro.ligar();     
+             meuCarro.acelerar();  
+
+         const minhaMoto = new Moto("Honda", "CB 500");
+                 minhaMoto.ligar();   
+              minhaMoto.empinar();  
+    </script>
+
+</body>
+</html>

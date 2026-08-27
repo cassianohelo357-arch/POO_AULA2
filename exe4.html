@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos com herança</title>
+</head>
+<body>
+
+    <h1> aperteem F12</h1>
+
+    <script>
+        class Produto {
+            #nome;
+            #preco;
+
+            constructor(nome, preco) {
+                this.nome = nome;  
+                this.preco = preco; 
+            }
+            get nome() {
+                return this.#nome;
+            }
+            set nome(valor) {
+                if (!valor || typeof valor !== 'string') {
+                    console.log("Erro: Nome inválido.");
+                    return;
+                }
+                this.#nome = valor.trim();
+            }
+            get preco() {
+                return this.#preco;
+            }
+            set preco(valor) {
+                if (typeof valor !== 'number' || valor < 0) {
+                    console.log("Erro: O preço deve ser um número positivo.");
+                    return;
+                }
+                this.#preco = valor;
+            }
+            descrever() {
+                return `Produto: ${this.#nome} | Preço: R$ ${this.#preco.toFixed(2)}`;
+            }
+        }
+        class ProdutoDigital extends Produto {
+            #tamanhoMB;
+
+            constructor(nome, preco, tamanhoMB) {
+                super(nome, preco); 
+                this.tamanhoMB = tamanhoMB; 
+            }
+            get tamanhoMB() {
+                return this.#tamanhoMB;
+            }
+
+            set tamanhoMB(valor) {
+                if (typeof valor !== 'number' || valor <= 0) {
+                    console.log("Erro: O tamanho em MB deve ser um número maior que zero.");
+                    return;
+                }
+                this.#tamanhoMB = valor;
+            }
+            descrever() {
+                return `${super.descrever()} | Tamanho: ${this.#tamanhoMB} MB`;
+            }
+        }
+        const livro = new Produto("Livro Físico - O Alquimista", 45.90);
+        console.log(livro.descrever());
+        const ebooook = new ProdutoDigital("E-book - O Alquimista", 19.90, 15);
+        console.log(ebooook.descrever());
+    </script>
+
+</body>
+</html>
